@@ -18,9 +18,9 @@ document.addEventListener('keydown', event => {
     button.focus();
   }
 });
-// Language links retain the corresponding section on the home page.
+// Home and portfolio pages share section IDs across languages.
 const language = document.querySelector('.language');
-if (language && /(?:^|\/)(?:index|zh)\.html$|\/$/.test(location.pathname)) {
+if (language && /(?:^|\/)(?:index|zh|portfolio|zh-portfolio)\.html$|\/$/.test(location.pathname)) {
   const base = language.getAttribute('href');
   function syncSection() { language.setAttribute('href', base + location.hash); }
   syncSection();
