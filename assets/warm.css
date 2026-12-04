@@ -87,3 +87,38 @@
     gap: 3px;
   }
 }
+
+.portfolio-editions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  gap: 18px;
+}
+.portfolio-editions .portfolio-open {
+  align-self: flex-start;
+  white-space: normal;
+  line-height: 1.35;
+}
+@media (min-width: 801px) {
+  .portfolio-item.has-editions {
+    grid-template-columns: 90px minmax(0, 1fr) 152px;
+  }
+}
+@media (max-width: 800px) {
+  .portfolio-editions {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+  .portfolio-editions .portfolio-open span {
+    display: block;
+    margin-inline: 0;
+  }
+}
+@media (max-width: 600px) {
+  .portfolio-editions {
+    grid-column: 1;
+  }
+}
