@@ -18,14 +18,13 @@ document.addEventListener('keydown', event => {
     button.focus();
   }
 });
-// Home and portfolio pages share section IDs across languages.
-const language = document.querySelector('.language');
-if (language && /(?:^|\/)(?:index|zh|portfolio|zh-portfolio)\.html$|\/$/.test(location.pathname)) {
-  const base = language.getAttribute('href');
-  function syncSection() { language.setAttribute('href', base + location.hash); }
+// Corresponding pages share section anchors and reader page numbers.
+document.querySelectorAll('.languages a').forEach(link => {
+  const page = link.getAttribute('href');
+  function syncSection() { link.setAttribute('href', page + location.hash); }
   syncSection();
-  addEventListener('hashchange', syncSection);
-}
+  window.addEventListener('hashchange', syncSection);
+});
 
 // Media is requested only after a visitor chooses to load it.
 document.querySelectorAll('.film-load').forEach(load => {
