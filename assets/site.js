@@ -18,12 +18,21 @@ document.addEventListener('keydown', event => {
     button.focus();
   }
 });
+const notebookArchive = document.getElementById('city-notes-archive');
+if (notebookArchive && location.hash === '#city-notes-archive') {
+  notebookArchive.open = true;
+}
+
 // Corresponding pages share section anchors and reader page numbers.
 document.querySelectorAll('.languages a').forEach(link => {
   const page = link.getAttribute('href');
   function syncSection() { link.setAttribute('href', page + location.hash); }
   syncSection();
   window.addEventListener('hashchange', syncSection);
+  notebookArchive?.addEventListener('toggle', () => {
+    const section = notebookArchive.open ? '#city-notes-archive' : '#city-notes';
+    link.setAttribute('href', page + section);
+  });
 });
 
 // Media is requested only after a visitor chooses to load it.
