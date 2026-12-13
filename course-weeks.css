@@ -1,0 +1,23 @@
+.course-body > div { min-width: 0 }
+.obu-index { position: sticky; top: 2rem; max-width: 21rem }
+.obu-index a.jump { display: flex; align-items: baseline; gap: .9rem; font-size: 1rem; line-height: 1.5; border-top: 1px solid var(--line); padding: .9rem 0; text-decoration: none }
+.obu-index a.jump:first-child { border-color: var(--ink) }
+.obu-index .jump span { color: var(--red); font-weight: 600; font-size: .78rem; letter-spacing: .05em }
+.obu-index > a:last-child { margin-top: 1rem }
+.course-body .tp-over { margin: 0 0 .7rem }
+.course-body .obu-essay { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.48rem); line-height: 1.75; text-wrap: pretty }
+.course-body .obu-topic { display: grid; grid-template-columns: 6.5rem minmax(0,1fr); gap: 1rem; padding-top: 1.35rem; margin-top: 1.35rem; border-top: 1px solid var(--line); break-inside: avoid }
+.course-body .obu-topic > span { color: var(--red); font: 600 .88rem/1.6 var(--sans); padding-top: .18rem; font-variant-numeric: tabular-nums }
+.course-body .obu-topic h3 { margin: 0; font: 650 1.16rem/1.45 var(--sans); text-wrap: pretty }
+.course-body .obu-topic p { margin-top: .45rem; font-size: 1rem; line-height: 1.75; color: #424242 }
+.course-body #work { border-top: 2px solid var(--ink) }
+.course-body #work article { break-inside: avoid }
+.course-body #work h3 { margin: 1.45rem 0 0; font: 650 1.16rem/1.45 var(--sans); color: var(--red) }
+.course-body #work p { margin-top: .55rem }
+@media(max-width:800px) {
+  .obu-index { position: static; max-width: none }
+  .obu-index .jump { padding-block: .7rem }
+  .course-body .obu-topic { display: block }
+  .course-body .obu-topic h3 { margin-top: .38rem }
+}
+@media print { .obu-index { display: none } .course-body { display: block } }
