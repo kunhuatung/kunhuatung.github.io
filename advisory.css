@@ -1,0 +1,64 @@
+/* Public advisory on the home page */
+#advisory .eyebrow a { text-decoration:none }
+#advisory .advisory-grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:3.4% }
+#advisory .advisory-grid article { padding-top:16px }
+#advisory .advisory-grid h3,.adv-picks h3 { font:700 20px/1.45 var(--serif);text-wrap:balance }
+#advisory .advisory-grid p { font-size:15px;line-height:1.6;margin-top:6px }
+#advisory .advisory-grid b { font-weight:600;margin-top:12px }
+.adv-picks { margin-top:24px;border-top:1px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:1fr 2.11fr;gap:3.4% }
+.adv-picks a { font:600 16px/1.5 var(--sans);text-decoration:none }
+.adv-picks>div:first-child a { display:inline-block;color:var(--red);margin-top:9px;font-size:15px }
+.adv-links { display:grid;grid-template-columns:1fr 1fr;column-gap:5% }
+.adv-links a { display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;min-height:46px }
+.adv-links small { font-size:13px;color:var(--muted);font-weight:500 }
+.adv-links span { margin-left:auto;color:var(--red) }
+/* Advisory reading page */
+.adv-lead { padding:clamp(32px,5vw,66px) 0 38px }
+.adv-lead .eyebrow { margin:0 0 12px }
+.adv-lead h1,.adv-layout h2,.adv-layout h3 { text-wrap:balance }
+.adv-lead p:last-child { max-width:40em;font:400 clamp(18px,1.6vw,22px)/1.75 var(--serif);color:#505050;margin:18px 0 0 }
+.adv-layout { display:grid;grid-template-columns:25% minmax(0,1fr);gap:8%;padding-bottom:70px;align-items:start }
+.adv-layout #contents { display:block;position:sticky;top:24px;margin:0;padding:0;border:0;border-top:2px solid var(--ink) }
+.adv-layout #contents a { display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font:600 16px/1.5 var(--sans);text-decoration:none }
+.adv-layout #contents span,.adv-layout h2 span { font:700 14px/1 var(--sans);color:var(--red);letter-spacing:.04em }
+.adv-layout section { margin:0 0 46px;padding:0;border-top:2px solid var(--ink) }
+.adv-layout section:last-of-type { margin:0 }
+body .adv-layout h2 { display:flex;align-items:baseline;gap:18px;font-size:clamp(25px,2.4vw,34px);padding:19px 0 }
+.adv-layout article { border-top:1px solid var(--line);padding:26px 0 }
+.adv-layout article:target { border-top:2px solid var(--red) }
+.adv-layout h3 { font:700 clamp(21px,1.9vw,27px)/1.45 var(--serif);letter-spacing:0 }
+.adv-layout article p { font:400 17px/1.88 var(--sans);margin:10px 0 0;color:#444 }
+.adv-layout .adv-meta { display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;font:500 14px/1.6 var(--sans);color:var(--muted);margin-bottom:7px }
+.adv-meta b { color:var(--red);letter-spacing:.03em }
+.adv-layout #appointments article { padding:18px 0 }
+.adv-layout #appointments h3 { font-size:20px;margin-bottom:6px }
+.adv-layout #appointments b { font:600 16px/1.5 var(--sans) }
+.adv-layout #appointments p { margin-top:4px;font-size:15px;line-height:1.6;color:var(--muted) }
+.adv-layout .text-link { color:var(--red);margin-top:12px }
+@media(max-width:900px){
+  #advisory .advisory-grid,.adv-picks { grid-template-columns:1fr;gap:18px }
+  #advisory .advisory-grid article { padding-top:12px }
+  #advisory .advisory-grid b { margin-top:5px }
+  .adv-picks>div:first-child { display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap;justify-content:space-between }
+  .adv-picks>div:first-child a { margin:0 }
+  .adv-layout { display:block }
+  .adv-layout #contents { position:static;margin:0 0 36px }
+  .adv-layout #contents a { padding:11px 0 }
+  .adv-lead { padding-bottom:24px }
+  .adv-layout section { margin-bottom:26px }
+  .adv-layout article { padding:21px 0 }
+}
+@media(max-width:650px){
+  .adv-links { grid-template-columns:1fr }
+  .adv-picks { gap:6px }
+  body main.adv-page:not(.tp-home) .adv-lead h1 { font-size:clamp(28px,8.2vw,38px) }
+  .adv-layout article p { font-size:16px }
+  .adv-layout h2 { gap:12px }
+}
+.adv-layout h3 span { white-space:nowrap }
+@media(min-width:901px){
+  @supports (grid-template-rows:subgrid){
+    #advisory .advisory-grid { row-gap:0 }
+    #advisory .advisory-grid article { display:grid;grid-row:span 4;grid-template-rows:subgrid }
+  }
+}
