@@ -2,7 +2,7 @@ const button = document.querySelector('.menu-toggle');
 const nav = document.getElementById('nav');
 function closeMenu() {
   nav.classList.remove('is-open');
-  button.setAttribute('aria-expanded', 'false');
+  button?.setAttribute('aria-expanded', 'false');
 }
 button?.addEventListener('click', () => {
   const open = button.getAttribute('aria-expanded') !== 'true';
